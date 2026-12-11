@@ -20,12 +20,14 @@ export interface NativeMessage {
     | 'td-approved'
     | 'td-error'
     | 'td-reconnected'
+    | 'td-auth'
     | 'td-voice-start'
     | 'td-voice-stop';
   sessions?: BridgeSession[];
   ok?: boolean;
   cmd?: string;
   message?: string;
+  token?: string;
 }
 
 export interface BridgeSession {

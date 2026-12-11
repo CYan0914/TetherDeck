@@ -259,6 +259,10 @@ export function ChatScreen({ serverUrls, token, onBack, demo, onGoodUrl }: ChatS
         } else if (msg.type === 'td-error') {
           setHistoryLoading(false);
           setApprovalBusy(false);
+        } else if (msg.type === 'td-auth') {
+          // 页面登录拿到的口令回传, 让 /api/transcribe 在 App 设置没填口令时也能认证
+          const t = (msg as { token?: unknown }).token;
+          if (typeof t === 'string' && t) tokenRef.current = t;
         } else if (msg.type === 'td-voice-start') {
           void startVoice();
         } else if (msg.type === 'td-voice-stop') {
